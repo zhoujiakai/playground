@@ -1,32 +1,21 @@
-# OpenBiteagle
+# LangChain示例
 
-AI 驱动的 Web3 投资分析系统，从 Odaily 快讯获取 Web3 行业新闻，通过多阶段 AI 分析流水线对每条快讯进行投资价值分析，判断是否具有投资价值，如果有价值则提取相关代币，并分析代币的涨跌趋势，给出买入/卖出建议。
+从 Odaily 快讯获取 Web3 行业新闻，通过多阶段 AI 分析流水线对每条快讯进行投资价值分析，判断是否具有投资价值，如果有价值则提取相关代币，并分析代币的涨跌趋势，给出买入/卖出建议。
 
-## 目标指标
+技术栈：
 
-- 投资分析准确率 ≥ 90%
-- 代币命中准确率 ≥ 90%
-
-## 技术栈
-
-- **后端**: Python 3.12+ / FastAPI / Pydantic
-- **数据库**: PostgreSQL / SQLAlchemy / Redis / Neo4j
-- **LLM**: LangChain / LangGraph / LangSmith
-- **消息队列**: RabbitMQ
+- 后端: Python 3.12+ / FastAPI / Pydantic
+- 数据库: PostgreSQL / SQLAlchemy / Redis / Neo4j
+- LLM: LangChain / LangGraph / LangSmith
+- 消息队列: RabbitMQ
 
 ## 快速开始
-
-### 前置要求
-
-- Python 3.11+
-- [uv](https://docs.astral.sh/uv/) (Python 包管理器)
-- Docker & Docker Compose
 
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/zhoujiakai/openbiteagle.git
-cd openbiteagle
+git clone https://github.com/zhoujiakai/template_langchain.git
+cd template_langchain
 ```
 
 ### 2. 启动基础设施
@@ -35,8 +24,6 @@ cd openbiteagle
 cd infra
 docker-compose up -d
 ```
-
-启动后可访问以下服务：
 
 | 服务 | 地址 | 账号 |
 |------|------|------|
@@ -97,7 +84,7 @@ uv run python tasks/task2_analyze_flow/template_app.py
 ## 目录结构
 
 ```
-openbiteagle/
+template_langchain/
 ├── backend/                      # 后端服务
 │   ├── app/                      # 应用主目录
 │   │   ├── main.py               # FastAPI 入口
@@ -127,9 +114,9 @@ openbiteagle/
 │   ├── docker-compose.yml        # Docker Compose 编排（PostgreSQL,Redis,RabbitMQ,Neo4j）
 ```
 
-## 任务
+## 使用示例
 
-### ✅ 任务 1：数据获取
+### ✅ 1：数据获取
 
 > Odaily快讯页地址：https://www.odaily.news/zh-CN/newsflash
 > Odaily Restful API：https://github.com/ODAILY/REST-API
@@ -154,7 +141,7 @@ openbiteagle/
 
 图-数据获取结果
 
-### ✅ 任务 2：分析流水线
+### ✅ 2：分析流水线
 
 工作流包含5个关键节点：
 
@@ -196,7 +183,7 @@ recommendation_reasoning:
 should_continue: True
 ```
 
-### ✅ 任务 3：消息队列驱动
+### ✅ 3：消息队列驱动
 
 使用消息队列实现上一个任务的异步处理，3步：
 
@@ -207,7 +194,7 @@ should_continue: True
     - 处理失败时进行重试，超过重试次数进入死信队列
 - 分析完成后将结果写入数据库
 
-### ✅ 任务 4：RAG知识库
+### ✅ 4：RAG知识库
 
 增强RAG分析能力，构建知识库并实现检索，4步：
 
@@ -231,7 +218,7 @@ should_continue: True
 
 图-项目白皮书入库
 
-### ✅ 任务 5：HTTP API
+### ✅ 5：HTTP API
 
 实现FastAPI接口，作为系统的对外入口。3步：
 
@@ -241,7 +228,7 @@ should_continue: True
     - 分析概览：返回分析统计（利好/利空分布、推荐代币排行、建议分布等）
 - 设计合理的请求/响应数据模型和错误处理
 
-### ✅ 任务 6：可观测性
+### ✅ 6：可观测性
 
 大模型应用是黑盒，使用LangSmith实现全链路追踪。
 
@@ -255,7 +242,7 @@ langsmith界面查看langgraph流水线执行结果如下：
 
 图-langsmith界面查看langgraph流水线执行结果
 
-### ✅ 任务 7：知识图谱
+### ✅ 7：知识图谱
 
 使用知识图谱补充实体关系信息。
 
