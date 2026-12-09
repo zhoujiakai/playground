@@ -1,5 +1,5 @@
 ### template_android
-安卓小游戏：点击移动的小鱼。Android Studio+ Java Servlet + MySQL。
+安卓小游戏：点击移动的小鱼获得分数，点错扣生命值。Android Studio+ Java Servlet + MySQL。
 
 ### template_fastapi
 FastAPI后端项目模版。
