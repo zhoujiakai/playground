@@ -1,6 +1,6 @@
 # 安卓小游戏
 
-点击移动的小鱼。Android Studio+ Java Servlet + MySQL。
+点击移动的小鱼获得分数，点错会扣生命值。Android Studio+ Java Servlet + MySQL。
 
 ## 演示
 
