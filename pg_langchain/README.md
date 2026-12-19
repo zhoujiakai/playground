@@ -37,7 +37,6 @@ docker-compose up -d
 ### 3. 配置 API 密钥
 
 ```bash
-cd backend
 cp config.example.yaml config.yaml
 ```
 
@@ -63,7 +62,6 @@ rootdata:
 ### 4. 启动后端服务
 
 ```bash
-cd backend
 
 # 安装依赖
 uv sync
@@ -84,8 +82,7 @@ uv run python tasks/task2_analyze_flow/template_app.py
 ## 目录结构
 
 ```
-template_langchain/
-├── backend/                      # 后端服务
+pg_langchain/                     # 后端服务
 │   ├── app/                      # 应用主目录
 │   │   ├── main.py               # FastAPI 入口
 │   │   ├── api/                  # API 路由（v1）
@@ -110,7 +107,6 @@ template_langchain/
 │   ├── config.example.yaml       # 配置模板
 │   ├── pyproject.toml            # 项目依赖
 │   └── uv.lock                   # 依赖锁定文件
-├── infra/                        # 基础设施
 │   ├── docker-compose.yml        # Docker Compose 编排（PostgreSQL,Redis,RabbitMQ,Neo4j）
 ```
 
@@ -137,7 +133,7 @@ template_langchain/
 
 运行结果如下：
 
-![任务1-数据获取](./backend/assets/任务1-数据获取.png)
+![任务1-数据获取](./assets/任务1-数据获取.png)
 
 图-数据获取结果
 
@@ -210,11 +206,11 @@ should_continue: True
 
 - 对比有无RAG的分析效果差异，写入README
 
-![爬取odaily深度文章](./backend/assets/爬取odaily深度文章.png)
+![爬取odaily深度文章](./assets/爬取odaily深度文章.png)
 
 图-获取Odaily深度文章
 
-![项目白皮书入库](./backend/assets/项目白皮书入库.png)
+![项目白皮书入库](./assets/项目白皮书入库.png)
 
 图-项目白皮书入库
 
@@ -238,7 +234,7 @@ should_continue: True
 
 langsmith界面查看langgraph流水线执行结果如下：
 
-![langsmith界面](./backend/assets/langsmith界面.png)
+![langsmith界面](./assets/langsmith界面.png)
 
 图-langsmith界面查看langgraph流水线执行结果
 
@@ -252,7 +248,7 @@ langsmith界面查看langgraph流水线执行结果如下：
 - 定义节点类型：项目、代币、人物、公链、投资机构等
 - 定义关系类型：发行、投资、属于、合作等
 
-![添加项目到知识图谱](./backend/assets/添加项目到知识图谱.png)
+![添加项目到知识图谱](./assets/添加项目到知识图谱.png)
 
 图-添加项目到知识图谱
 
@@ -270,7 +266,7 @@ langsmith界面查看langgraph流水线执行结果如下：
 
 **日志**
 
-![工作流运行日志](./backend/assets/工作流运行日志.png)
+![工作流运行日志](./assets/工作流运行日志.png)
 
 图-工作流运行日志
 
